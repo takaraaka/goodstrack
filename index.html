@@ -2179,7 +2179,7 @@
             <!-- 🎯 加上 id="balance-stat-card" 同 onclick 事件 -->
             <div class="stat-item" id="balance-stat-card" onclick="toggleBalanceFilter()" style="cursor: pointer; transition: all 0.2s;">
                 <div class="label">尾款 💸</div>
-                <div class="value" id="total-balance">¥0</div>
+                <div class="value" id="total-balance">$0</div>
             </div>
 
         </div>
@@ -3349,8 +3349,10 @@
         }
 
         function calculateStats() {
-            let imminent = 0, pending = 0, balTotalRMB = 0;
-            const now = new Date(); const currentTimestamp = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+            let imminent = 0, pending = 0, balTotalHKD = 0;
+            const now = new Date(); 
+            const currentTimestamp = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+            
             goodsList.forEach(item => {
                 if (item.status !== '完成') { 
                     pending++; 
@@ -3358,13 +3360,18 @@
                     if (arrTime !== null && arrTime <= currentTimestamp) imminent++; 
                 }
                 if (!item.fullpaid && item.status !== '完成') {
-                    const balInRMB = (item.balanceCurrency || 'RMB') === 'RMB' ? Number(item.balance || 0) : (Number(item.balance || 0) / globalRate);
-                    balTotalRMB += balInRMB;
+                    // 🎯 統一換算成 HKD（RMB 乘以匯率，HKD 直接相加）
+                    const balInHKD = (item.balanceCurrency || 'RMB') === 'RMB' 
+                        ? (Number(item.balance || 0) * globalRate) 
+                        : Number(item.balance || 0);
+                    balTotalHKD += balInHKD;
                 }
             });
+            
             document.getElementById('imminent-count').innerText = imminent + " 件";
             document.getElementById('pending-count').innerText = pending + " 件";
-            document.getElementById('total-balance').innerText = `¥${Math.round(balTotalRMB)}`;
+            // 🎯 右上角改為顯示 HKD 總額
+            document.getElementById('total-balance').innerText = `$${Math.round(balTotalHKD)}`;
         }
 
         function render() {
