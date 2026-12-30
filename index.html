@@ -1160,29 +1160,18 @@
 
 
         .goods-pic {
-
-            width: 120px;
-
-            height: 96px;
-
+            width: 150px;
+            height: 125px;
             background: #ffffff;
-
             border: 1px dashed #e0ccd0;
-
-            border-radius: 8px;
-
+            border-radius: 10px;
             display: flex;
-
             align-items: center;
-
             justify-content: center;
-
             overflow: hidden;
-
             position: relative;
-
             cursor: pointer;
-
+            flex-shrink: 0;
         }
 
         /* 🎯 圖片左下角懸浮到貨日期標籤 */
@@ -2139,17 +2128,17 @@
             100% { transform: rotate(360deg); }
         }
 
-            /* 🖥️ Desktop 電腦版寬螢幕優化（鎖定 2 至 3 欄，文字唔會逼爆折行） */
+        /* 🖥️ Desktop 電腦版寬螢幕優化（鎖定 2 欄，文字唔會逼爆折行） */
         @media (min-width: 820px) {
-            /* 主容器適中寬度（1160px 配 3 欄，每張卡約 360px 闊，比例最舒服） */
+            /* 主容器適中寬度（1080px 配 2 欄，每張卡夠闊落，放埋大相都唔會逼） */
             .container, main, #app {
-                max-width: 1160px !important;
+                max-width: 1080px !important;
                 width: 92% !important;
                 margin-left: auto !important;
                 margin-right: auto !important;
             }
         
-            /* 820px - 1099px（例如 iPad 橫向或半邊視窗）：一排 2 格 */
+            /* 820px 以上（包括 iMac 全螢幕）：固定一排 2 格 */
             #goods-container {
                 display: grid !important;
                 grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -2165,7 +2154,7 @@
             }
         
             .stats-grid, .stats-container {
-                max-width: 1160px !important;
+                max-width: 1080px !important;
                 gap: 16px !important;
             }
         
@@ -2175,14 +2164,6 @@
                 gap: 12px !important;
             }
         }
-        
-        /* 1100px 以上（iMac 全螢幕 / 寬視窗）：固定一排 3 格，唔再變 4 格 */
-        @media (min-width: 1100px) {
-            #goods-container {
-                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-            }
-        }
-
     </style>
 
 </head>
