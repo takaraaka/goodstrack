@@ -2140,6 +2140,52 @@
             100% { transform: rotate(360deg); }
         }
 
+    /* 🖥️ Desktop 電腦版寬螢幕優化（不影響手機排版） */
+    @media (min-width: 900px) {
+        /* 1. 放寬主容器寬度，善用左右兩邊空間 */
+        .container, main, #app {
+            max-width: 1280px !important;
+            width: 92% !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+        }
+    
+        /* 2. 卡片列表改為「多欄網格 (Grid)」，一排並排顯示 3 張 */
+        #goods-container {
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            gap: 16px !important;
+            align-items: stretch !important;
+        }
+    
+        /* 3. 移除原本單排時的上下外距，改用 Grid 的 gap 控制間距 */
+        #goods-container > div {
+            margin-bottom: 0 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between !important;
+        }
+    
+        /* 4. 頂部統計欄與篩選列對齊寬度，並優化空間感 */
+        .stats-grid, .stats-container {
+            max-width: 1280px !important;
+            gap: 16px !important;
+        }
+    
+        #ip-filters {
+            flex-wrap: wrap !important;
+            justify-content: flex-start !important;
+            gap: 12px !important;
+        }
+    }
+    
+    /* 🖥️ 超寬螢幕（如 27 吋 iMac 全螢幕）自動變一排 4 張 */
+    @media (min-width: 1500px) {
+        #goods-container {
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        }
+    }
+
     </style>
 
 </head>
